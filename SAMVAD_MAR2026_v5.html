@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMVAD · MAR 2026 · 1 FOD</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   SAMVAD · MAR 2026 · 1 FOD
+   Simple clear rules:
+   • Header/Nav  = dark bg, light text
+   • Everything else = light bg, dark text
+   • 18px+ font, generous line-height
+   ════════════════════════════════════════ */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#eceee6;
+  color:#1a1e10;
+  font-family:'Rajdhani',sans-serif;
+  font-weight:500;
+  font-size:18px;
+  line-height:1.65;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── DARK HEADER ── */
+header{background:#111608;border-bottom:3px solid #8a6e20;padding:0 20px;position:relative;z-index:10}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;flex-wrap:wrap;gap:12px}
+.logo{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;color:#f0cc50;letter-spacing:.08em;line-height:1}
+.logo span{display:block;font-size:.58rem;letter-spacing:.26em;color:#a8c080;font-family:'Share Tech Mono',monospace;margin-top:4px}
+.hdr-meta{display:flex;gap:24px;flex-wrap:wrap}
+.hm{text-align:right}
+.hm .v{font-family:'Orbitron',monospace;font-size:1.1rem;color:#f0cc50;display:block}
+.hm .l{font-family:'Share Tech Mono',monospace;font-size:.56rem;letter-spacing:.14em;color:#a8c080;text-transform:uppercase}
+.prog-bar{height:4px;background:#090c05}
+.prog-fill{height:100%;background:linear-gradient(90deg,#4a9020,#f0cc50);width:0%;transition:width .35s}
+
+/* ── DARK NAV ── */
+nav.tabs{position:sticky;top:0;z-index:50;background:#111608;border-bottom:2px solid #3a4820;overflow-x:auto}
+.tabs-row{display:flex;min-width:max-content}
+.tab-btn{background:none;border:none;border-bottom:3px solid transparent;padding:12px 16px;font-family:'Share Tech Mono',monospace;font-size:.64rem;letter-spacing:.12em;color:#8aaa68;cursor:pointer;text-transform:uppercase;white-space:nowrap;transition:all .2s}
+.tab-btn:hover{color:#f0cc50;background:#1a2010}
+.tab-btn.active{color:#f0cc50;border-bottom-color:#f0cc50;background:#1a2010}
+.tab-btn .num{color:#4a6030;margin-right:5px}
+
+/* ── LIGHT CONTENT PANELS ── */
+.panels{background:#eceee6}
+.panel{display:none;padding:28px 22px 50px;max-width:880px;margin:0 auto;animation:fadeIn .22s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Panel title */
+.ph{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid #c8a030}
+.ph-num{font-family:'Orbitron',monospace;font-size:2.8rem;font-weight:900;color:#c8a030;opacity:.3;line-height:1;flex-shrink:0}
+.ph-cat{font-family:'Share Tech Mono',monospace;font-size:.62rem;letter-spacing:.2em;color:#3a6010;text-transform:uppercase;margin-bottom:5px}
+.ph-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.65rem;color:#1a2010;text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
+
+/* Quote */
+.qb{border-left:4px solid #c8a030;padding:13px 18px;background:#fdf9ee;margin-bottom:22px;font-size:1rem;font-style:italic;color:#3a2c08;line-height:1.6;border:1px solid #d8c880;border-left:4px solid #c8a030}
+
+/* Section label */
+.sec-lbl{font-family:'Share Tech Mono',monospace;font-size:.64rem;letter-spacing:.2em;color:#3a5020;text-transform:uppercase;margin:24px 0 10px;display:flex;align-items:center;gap:10px}
+.sec-lbl::after{content:'';flex:1;height:1px;background:#b8c0a0}
+
+/* Grid */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:600px){.two-col,.three-col{grid-template-columns:1fr}}
+
+/* Info cards — white bg, dark text */
+.icard{background:#ffffff;border:1px solid #c0c8a8;border-top:3px solid #c8a030;padding:16px 18px}
+.ic-lbl{font-family:'Share Tech Mono',monospace;font-size:.6rem;letter-spacing:.15em;color:#3a6010;text-transform:uppercase;margin-bottom:6px}
+.ic-title{font-weight:700;font-size:1.05rem;color:#1a2010;margin-bottom:10px;text-transform:uppercase}
+.icard ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.icard ul li{font-size:.97rem;line-height:1.55;display:flex;align-items:flex-start;gap:8px;color:#1e2410}
+.icard ul li::before{content:'▸';color:#8a6010;font-size:.7rem;margin-top:4px;flex-shrink:0}
+.icard ul li strong{color:#1a2010;font-weight:700}
+
+/* Checklist — white bg, near-black text */
+.checklist{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.checklist li{display:flex;align-items:flex-start;gap:12px;padding:12px 15px;background:#ffffff;border:1px solid #c0c8a8;border-left:4px solid #c8a030;cursor:pointer;transition:background .18s,border-color .18s;user-select:none;font-size:1rem;line-height:1.55;color:#1a2010}
+.checklist li:hover{background:#f5f8ee;border-left-color:#3a8010}
+.checklist li.done{background:#eaf2e2;border-left-color:#3a8010}
+.checklist li.done .ci-text{text-decoration:line-through;text-decoration-color:#3a8010;color:#4a6838}
+.ci-box{width:20px;height:20px;border:2px solid #8a6e20;background:#fff;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:transparent;transition:all .18s}
+.checklist li.done .ci-box{background:#3a8010;border-color:#3a8010;color:#fff}
+.ci-text{flex:1}
+
+/* Tags — solid dark bg, white text — always readable */
+.ci-tag{font-family:'Share Tech Mono',monospace;font-size:.58rem;letter-spacing:.08em;padding:3px 9px;font-weight:700;flex-shrink:0;margin-top:2px;align-self:flex-start;border-radius:2px}
+.tag-gold{background:#6a4800;color:#ffffff}
+.tag-red{background:#8a0f0f;color:#ffffff}
+.tag-grn{background:#2a5808;color:#ffffff}
+
+/* Steps */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:14px;position:relative}
+.step:not(:last-child)::before{content:'';position:absolute;left:17px;top:35px;width:2px;height:calc(100% - 10px);background:linear-gradient(to bottom,#c8a030,#d8d8c0)}
+.step-dot{width:36px;height:36px;border:2px solid #c8a030;background:#ffffff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.62rem;font-weight:700;color:#6a4800;flex-shrink:0;z-index:1}
+.step-body{padding:6px 0 24px;flex:1}
+.step-title{font-weight:700;font-size:1rem;color:#1a2010;text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px}
+.step-desc{font-size:.97rem;color:#1e2410;line-height:1.6}
+.step-desc strong{color:#6a4800;font-weight:700}
+
+/* Tables: dark green header + white/offwhite rows, near-black text */
+.dtable,.rtable{width:100%;border-collapse:collapse;font-size:.96rem;margin-bottom:14px;border:2px solid #2a3818}
+.dtable th,.rtable th{background:#2a3818;color:#f8f8f0;padding:11px 14px;text-align:left;font-family:'Share Tech Mono',monospace;font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;border-right:1px solid #4a5830;border-bottom:2px solid #c8a030}
+.dtable th:last-child,.rtable th:last-child{border-right:none}
+.dtable tr:nth-child(odd) td,.rtable tr:nth-child(odd) td{background:#ffffff}
+.dtable tr:nth-child(even) td,.rtable tr:nth-child(even) td{background:#f0f4e8}
+.dtable td,.rtable td{padding:11px 14px;color:#1a2010;vertical-align:top;line-height:1.6;border-right:1px solid #c8ceb8;border-bottom:1px solid #c8ceb8}
+.dtable td:last-child,.rtable td:last-child{border-right:none}
+.dtable tr:last-child td,.rtable tr:last-child td{border-bottom:none}
+.dtable tr:hover td,.rtable tr:hover td{background:#e8f0d8}
+.rtable td.owner{color:#2a5808;font-weight:700}
+.ph-tag{font-family:'Share Tech Mono',monospace;font-size:.6rem;letter-spacing:.08em;padding:3px 9px;background:#4a3000;color:#ffffff;border-radius:2px;display:inline-block;font-weight:700}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.chip{background:#ffffff;border:1px solid #b8c0a0;border-left:3px solid #c8a030;padding:9px 15px;font-size:.97rem;color:#1a2010;display:flex;align-items:center;gap:8px;transition:background .18s}
+.chip:hover{background:#f5f8ee;border-color:#c8a030}
+.chip .ce{font-size:1.1rem}
+
+/* Reset / Counter */
+.reset-bar{display:flex;justify-content:flex-end;margin-bottom:10px}
+.reset-btn{background:#2a3818;border:none;padding:6px 16px;font-family:'Share Tech Mono',monospace;font-size:.62rem;letter-spacing:.12em;color:#f8f8f0;cursor:pointer;text-transform:uppercase;transition:background .18s}
+.reset-btn:hover{background:#3a5020}
+.counter-bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-family:'Share Tech Mono',monospace;font-size:.64rem;color:#3a5020;letter-spacing:.1em}
+.counter-bar .cnt{color:#6a4800;font-size:.9rem;font-weight:700}
+.mini-prog{flex:1;height:5px;background:#c8ceb8;border-radius:3px;overflow:hidden}
+.mini-prog-fill{height:100%;background:#3a8010;transition:width .3s}
+
+/* Footer */
+footer{background:#111608;border-top:3px solid #3a4820;text-align:center;padding:30px 20px 50px}
+.fl{font-family:'Orbitron',monospace;font-size:1.2rem;color:#f0cc50;letter-spacing:.1em}
+footer p{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:#8aaa68;letter-spacing:.14em;margin-top:8px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr-top">
+    <div class="logo">SAMVAD<span>MAR 2026 EDITION · 1 FOD</span></div>
+    <div class="hdr-meta">
+      <div class="hm"><span class="v">08</span><span class="l">Edition</span></div>
+      <div class="hm"><span class="v">08</span><span class="l">Articles</span></div>
+      <div class="hm"><span class="v">BEST ROD</span><span class="l">2025</span></div>
+    </div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="gProg"></div></div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs">
+  <div class="tabs-row" id="tabRow">
+    <button class="tab-btn active" data-tab="0"><span class="num">01</span>MOB</button>
+    <button class="tab-btn" data-tab="1"><span class="num">02</span>SVY BD</button>
+    <button class="tab-btn" data-tab="2"><span class="num">03</span>ORD SUP</button>
+    <button class="tab-btn" data-tab="3"><span class="num">04</span>ACSFP</button>
+    <button class="tab-btn" data-tab="4"><span class="num">05</span>TENTAGE</button>
+    <button class="tab-btn" data-tab="5"><span class="num">06</span>MI ROOM</button>
+    <button class="tab-btn" data-tab="6"><span class="num">07</span>NGV SPARES</button>
+    <button class="tab-btn" data-tab="7"><span class="num">08</span>FIRE LAB</button>
+  </div>
+</nav>
+
+<div class="panels">
+
+<!-- ══════════════ 01 MOB ══════════════ -->
+<div class="panel active" id="panel-0">
+  <div class="ph">
+    <div class="ph-num">01</div>
+    <div class="ph-info">
+      <div class="ph-cat">Mobilisation · Ordnance</div>
+      <div class="ph-title">Understanding Mob with Ord Perspective</div>
+    </div>
+  </div>
+  <div class="qb">"Mob is not the time to discover gaps in War Est — it is the time to close them op."</div>
+
+  <div class="sec-lbl">WE Basics</div>
+  <div class="two-col">
+    <div class="icard">
+      <div class="ic-lbl">WE vs PE</div>
+      <div class="ic-title">Know Your Scale</div>
+      <ul>
+        <li>WE = total materiel auth for ops</li>
+        <li>Includes peace eqpt retained on mob</li>
+        <li>Plus mob eqpt — issued on mob only</li>
+        <li>Not at WE → placed at Peace Est</li>
+        <li>PE units draw only on Army Cdr orders</li>
+      </ul>
+    </div>
+    <div class="icard">
+      <div class="ic-lbl">Mob Scheme</div>
+      <div class="ic-title">Master Document</div>
+      <ul>
+        <li>Prepared &amp; maintained by fmns/units</li>
+        <li>Annual cert from OC Station reqd</li>
+        <li>Handed over on relief of command</li>
+        <li>Format: Appx III, Mob Regs 1966</li>
+        <li>Review · Update · Exercise · Hand over</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-lbl">Unit Actions on Mob — Day 1 Checklist <span style="margin-left:auto;font-size:.7rem;color:var(--gold)">tap to strike off</span></div>
+  <div class="reset-bar"><button class="reset-btn" onclick="resetPanel(0)">↺ Reset</button></div>
+  <div class="counter-bar"><span class="cnt" id="c0">0</span>&nbsp;/&nbsp;<span id="t0">0</span>&nbsp;done<div class="mini-prog"><div class="mini-prog-fill" id="mp0"></div></div></div>
+  <ul class="checklist" id="cl0">
+    <li><div class="ci-box">✓</div><div class="ci-text">Return surplus stores + accountable docs → OIC Mob Scheme / Stn HQ / OC Rear</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Strike off ledger — WE/clo items going to theatre — by means of CIV (after Svy Bd)</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Raise indents endorsed <strong>'MOB'</strong> for BLR vehs/eqpt — from Day One, no waiting</div><span class="ci-tag tag-red">D1</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Open two separate folders — one for IVs, one for RVs</div><span class="ci-tag tag-gold">Accounts</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Arrange inspection by EME and Ord reps as per mob scheme</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Weigh kits — loads max <strong>50 kg</strong>, dims <strong>0.9144 m × 0.381 m</strong></div><span class="ci-tag tag-red">Mandatory</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Issue iden discs to all personnel</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Inform LAO for audit</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Take advance from Imprest Account; purchase sty</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Cancel all outstanding indents — obtain cancellation certs from dep Ord Dep</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Demand sec-line amn through correct channel from Day One</div><span class="ci-tag tag-red">D1</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Deposit surplus Med Eqpt with Mil Hosp before departure</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Hand over stn stores/furniture to OC Stn — obtain receipts (held by OC Rear)</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Report defi vehs under repair at wksps to Fmn HQ</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Hand over all acct docs to OC Rear</div></li>
+  </ul>
+
+  <div class="sec-lbl">Ord Dep Actions</div>
+  <ul class="checklist" id="cl0b">
+    <li><div class="ci-box">✓</div><div class="ci-text">Issue stores forthwith against all emergent indents — mob signal is justification</div><span class="ci-tag tag-red">Emergency Posture</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">All indents after D1 must be marked <strong>'MOB'</strong> — unmarked = routine processing</div><span class="ci-tag tag-gold">Critical</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">OC Unit informs dep of railhead loc if dispatched articles don't reach unit</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Inabilities → extract to COD; copy to MG AOC and FOD/ABOD</div></li>
+  </ul>
+</div>
+
+<!-- ══════════════ 02 SVY BD ══════════════ -->
+<div class="panel" id="panel-1">
+  <div class="ph">
+    <div class="ph-num">02</div>
+    <div class="ph-info">
+      <div class="ph-cat">Accounts · Board</div>
+      <div class="ph-title">Unit Survey Board — Foundation of a Clean Move</div>
+    </div>
+  </div>
+  <div class="qb">"A unit which conducts its Svy Board correctly moves to war prepared."</div>
+
+  <div class="two-col">
+    <div class="icard">
+      <div class="ic-lbl">Timing</div>
+      <div class="ic-title">When to Convene</div>
+      <ul>
+        <li>Not more than <strong>2 months</strong> before move</li>
+        <li>Move &lt;2 months away → convene immediately</li>
+        <li>Convened under authority of CO</li>
+      </ul>
+    </div>
+    <div class="icard">
+      <div class="ic-lbl">Composition</div>
+      <div class="ic-title">Board Members</div>
+      <ul>
+        <li><strong>Presiding Offr</strong> — Fd Offr, not same unit</li>
+        <li><strong>Members</strong> — One Capt (same unit) + one Offr (another unit/stn)</li>
+        <li><strong>Ord Rep</strong> — Advisory capacity</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-lbl">Pre-Board Unit Actions</div>
+  <div class="reset-bar"><button class="reset-btn" onclick="resetPanel(1)">↺ Reset</button></div>
+  <div class="counter-bar"><span class="cnt" id="c1">0</span>&nbsp;/&nbsp;<span id="t1">0</span>&nbsp;done<div class="mini-prog"><div class="mini-prog-fill" id="mp1"></div></div></div>
+  <ul class="checklist" id="cl1">
+    <li><div class="ci-box">✓</div><div class="ci-text">All fresh receipts checked, binned, accounted — all RVs cleared</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Condemned / disposal-ordered stores disposed of before board assembles</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">All ledger postings up to date — red line drawn below last entry on each page</div><span class="ci-tag tag-red">Mandatory</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Septuplicate lists prepared cat-wise per Appx 'A', AO 206/75</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">EME (SA) special inspection arranged — completed <strong>3 weeks</strong> before move date</div><span class="ci-tag tag-gold">3 Wk Prior</span></li>
+  </ul>
+
+  <div class="sec-lbl">Board's Four Non-Negotiable Tasks</div>
+  <div class="steps">
+    <div class="step"><div class="step-dot">01</div><div class="step-body"><div class="step-title">Physical Verification</div><div class="step-desc">Every item physically produced &amp; counted — wpns, vehs, tech eqpt, clo, gen stores. Officers <strong>walk through</strong> stores, not sign registers at desk.</div></div></div>
+    <div class="step"><div class="step-dot">02</div><div class="step-body"><div class="step-title">Conditioning &amp; Ledger Reconciliation</div><div class="step-desc">Grnd holding vs ledger for every item. Items &lt;3 months life → condemned. Red line details in blue/black ink. Discrepancy → report to OC Unit immediately.</div></div></div>
+    <div class="step"><div class="step-dot">03</div><div class="step-body"><div class="step-title">Kit Inspection of All Men</div><div class="step-desc">Indl kit lists checked against clo cards. Adv party first. Lists in <strong>Septuplicate</strong> — attached to Bd proceedings.</div></div></div>
+    <div class="step"><div class="step-dot">04</div><div class="step-body"><div class="step-title">Identify Deficiencies vs WE Scale</div><div class="step-desc">Compared to FULL WE — not just peace ledger. Categorise: <span class="ci-tag tag-red" style="font-size:.58rem">CRITICAL</span> (op impact) vs <span class="ci-tag tag-gold" style="font-size:.58rem">NON-CRITICAL</span>.</div></div></div>
+  </div>
+
+  <div class="sec-lbl">Closing Unit Ledgers After Board</div>
+  <ul class="checklist" id="cl1b">
+    <li><div class="ci-box">✓</div><div class="ci-text">Surplus stores to transfer → struck off by IVs</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Repairable stores → struck off on IVs to RSSD</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">UNSV stores → struck off on IVs, sent to salvage</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Remaining stores (going to new loc) → written off, balance to NIL — in <strong>red ink</strong></div><span class="ci-tag tag-red">Red Ink</span></li>
+  </ul>
+
+  <div class="sec-lbl">Distribution (6 Copies)</div>
+  <div class="chips">
+    <div class="chip"><div class="ce">📂</div>Office Copy (retained)</div>
+    <div class="chip"><div class="ce">🔍</div>LAO</div>
+    <div class="chip"><div class="ce">🏭</div>Ord Rep (new loc)</div>
+    <div class="chip"><div class="ce">📦</div>Dep Ord Dep + defi demand</div>
+    <div class="chip"><div class="ce">🗑️</div>Sal Sub Dep + unsv stores</div>
+    <div class="chip"><div class="ce">📋</div>One extra copy</div>
+  </div>
+</div>
+
+<!-- ══════════════ 03 ORD SUP ══════════════ -->
+<div class="panel" id="panel-2">
+  <div class="ph">
+    <div class="ph-num">03</div>
+    <div class="ph-info">
+      <div class="ph-cat">Supply Chain · FD</div>
+      <div class="ph-title">System of Supply of Ord Stores in FD</div>
+    </div>
+  </div>
+  <div class="qb">"Correct demands. Clean holdings. Continuous sp."</div>
+
+  <div class="sec-lbl">Types of Ord Stores</div>
+  <div class="three-col">
+    <div class="icard">
+      <div class="ic-lbl">Cat 1</div>
+      <div class="ic-title">Warlike &amp; Tech</div>
+      <ul>
+        <li>'A' &amp; 'B' vehs &amp; spares</li>
+        <li>Armaments &amp; small arms</li>
+        <li>Signal stores</li>
+        <li>Engr stores, radar</li>
+        <li>Wksp machinery</li>
+      </ul>
+    </div>
+    <div class="icard">
+      <div class="ic-lbl">Cat 2</div>
+      <div class="ic-title">General Stores</div>
+      <ul>
+        <li>Barrack &amp; camp stores</li>
+        <li>Accoutrements &amp; tools</li>
+        <li>Firefighting eqpt</li>
+        <li>Anti-gas stores</li>
+        <li>Oils, paints, acids</li>
+      </ul>
+    </div>
+    <div class="icard">
+      <div class="ic-lbl">Cat 3</div>
+      <div class="ic-title">Clo &amp; Necessaries</div>
+      <ul>
+        <li>Clothing for all ranks</li>
+        <li>Demanded via Ord sys</li>
+        <li>QM responsible</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-lbl">Classification — Three Types</div>
+  <table class="dtable">
+    <thead><tr><th>Type</th><th>Who Controls</th><th>How Units Demand</th><th>Key Rule</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ph-tag">CONTROLLED</span></td><td>Army HQ / Fmn HQ (GS)</td><td>No formal indents — submit surplus/defi returns monthly/qtly to GS at Bde HQ</td><td>Bde consolidates → Div → Corps</td></tr>
+      <tr><td><span class="ph-tag">UNCONTROLLED</span></td><td>No restrictions</td><td>Direct demand on DOU</td><td>DOU is primary contact — 1st pt of call</td></tr>
+      <tr><td><span class="ph-tag">CENSUS</span></td><td>Supply restricted</td><td>Periodic returns required first</td><td>Correct classification before raising demand</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-lbl">Clean Exchange System — Spares</div>
+  <div class="steps">
+    <div class="step"><div class="step-dot">1</div><div class="step-body"><div class="step-title">Unit Rep → DOU</div><div class="step-desc">Bring BLR/BER component + BLR/BER Cert from EME Wksp</div></div></div>
+    <div class="step"><div class="step-dot">2</div><div class="step-body"><div class="step-title">Deposit at R&amp;I Sec</div><div class="step-desc">BLR/BER spare + cert deposited. R&amp;I Sec assigns RV number.</div></div></div>
+    <div class="step"><div class="step-dot">3</div><div class="step-body"><div class="step-title">Collect Serviceable Stores</div><div class="step-desc">Ser stores collected. Incomplete docu = your own delay.</div></div></div>
+  </div>
+
+  <div class="sec-lbl">Common Failures — Watch Out</div>
+  <ul class="checklist" id="cl2">
+    <li><div class="ci-box">✓</div><div class="ci-text">Incorrect store classification → wrong demand channel</div><span class="ci-tag tag-red">Avoid</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Delay in raising demands → operational gaps</div><span class="ci-tag tag-red">Avoid</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Poor DOU liaison → dep cannot anticipate requirements</div><span class="ci-tag tag-red">Avoid</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Retention of UNSV stores → conceals actual deficiencies</div><span class="ci-tag tag-red">Avoid</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Incomplete docu → blocks issues at DOU</div><span class="ci-tag tag-red">Avoid</span></li>
+  </ul>
+</div>
+
+<!-- ══════════════ 04 ACSFP ══════════════ -->
+<div class="panel" id="panel-3">
+  <div class="ph">
+    <div class="ph-num">04</div>
+    <div class="ph-info">
+      <div class="ph-cat">New Inductions · Tech Stores</div>
+      <div class="ph-title">ACSFP Stores — Equipment Showcase</div>
+    </div>
+  </div>
+
+  <div class="sec-lbl">Newly Inducted / Showcased Equipment</div>
+  <div class="chips">
+    <div class="chip"><div class="ce">📡</div>Splicing Machine</div>
+    <div class="chip"><div class="ce">👢</div>Boot Anti Mine</div>
+    <div class="chip"><div class="ce">📷</div>Med Range TI Camera (MEDBIT)</div>
+    <div class="chip"><div class="ce">⛑️</div>Ballistic Helmet</div>
+    <div class="chip"><div class="ce">🎥</div>PTZ Camera</div>
+    <div class="chip"><div class="ce">🚁</div>Payload Delivery Drone</div>
+    <div class="chip"><div class="ce">🛸</div>Mini SVL Drone (Day &amp; NI)</div>
+    <div class="chip"><div class="ce">🔭</div>Holographic Sight (INSAS)</div>
+    <div class="chip"><div class="ce">🔥</div>Kero Room Heater</div>
+    <div class="chip"><div class="ce">🦺</div>Tactical Plate Carriers + MOLLE</div>
+    <div class="chip"><div class="ce">🔧</div>Mod Kit for AK 47</div>
+    <div class="chip"><div class="ce">⛺</div>Pup Tent</div>
+    <div class="chip"><div class="ce">💻</div>Matrix Exchange Card</div>
+    <div class="chip"><div class="ce">🛡️</div>Anti Drone System</div>
+    <div class="chip"><div class="ce">🔦</div>IR Torch</div>
+    <div class="chip"><div class="ce">✈️</div>Mini RPA (DOOAF in Mtns)</div>
+    <div class="chip"><div class="ce">🌙</div>Med RG TI Camera</div>
+    <div class="chip"><div class="ce">🤿</div>Diving Eqpt Set</div>
+  </div>
+
+  <div class="sec-lbl">Key Notes for ACSFP Stores</div>
+  <ul class="checklist" id="cl3">
+    <li><div class="ci-box">✓</div><div class="ci-text">Each item has specific demand procedure — identify category before raising indent</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Drone systems — coordinate with designated technical authority for induction</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Night vision / TI cameras — maintain calibration records and log books</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Anti-drone sys — controlled item, issue managed at Fmn HQ level</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Warranty clause applies to newly inducted items — no Ord demand during warranty</div><span class="ci-tag tag-red">Warranty</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Verify completeness of all accessories at time of Joint Receipt Inspection (JRI)</div><span class="ci-tag tag-gold">JRI</span></li>
+  </ul>
+</div>
+
+<!-- ══════════════ 05 TENTAGE ══════════════ -->
+<div class="panel" id="panel-4">
+  <div class="ph">
+    <div class="ph-num">05</div>
+    <div class="ph-info">
+      <div class="ph-cat">Field Logistics</div>
+      <div class="ph-title">Tentage Management in FD Units</div>
+    </div>
+  </div>
+  <div class="qb">"Mov with defi reflects poor lgs plg and directly affects op preparedness."</div>
+
+  <div class="two-col">
+    <div class="icard">
+      <div class="ic-lbl">Authorization</div>
+      <div class="ic-title">Indent Forms</div>
+      <ul>
+        <li><strong>IAFD-1457</strong> — Loan Tentage</li>
+        <li><strong>IAFO-2705</strong> — WET / replacement / camps &amp; ex</li>
+        <li><strong>IAFT-1714</strong> — Addl tentage for camps of ex</li>
+        <li>Scales alone ≠ authority to demand</li>
+        <li>Auth derived from WET / PET or specific sanction orders</li>
+      </ul>
+    </div>
+    <div class="icard">
+      <div class="ic-lbl">Repair Chain</div>
+      <div class="ic-title">Who Repairs What</div>
+      <ul>
+        <li><strong>Minor</strong> — Units carry out; apply to local Ord rep for Tent Repair Units</li>
+        <li><strong>Major</strong> — Ord Tent Repair Units; CAOC / Bde Ord Offr concurrence (ER 267)</li>
+        <li><strong>Black rot</strong> — Do NOT repair; report to Ord rep for disposal</li>
+        <li>Patches stamped with unit abbrev + month/year repaired</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-lbl">Tentage Checklist</div>
+  <div class="reset-bar"><button class="reset-btn" onclick="resetPanel(4)">↺ Reset</button></div>
+  <div class="counter-bar"><span class="cnt" id="c4">0</span>&nbsp;/&nbsp;<span id="t4">0</span>&nbsp;done<div class="mini-prog"><div class="mini-prog-fill" id="mp4"></div></div></div>
+  <ul class="checklist" id="cl4">
+    <li><div class="ci-box">✓</div><div class="ci-text">Auth holdings verified against WET / PET before any demand is raised</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Units moving station — move complete with WET tentage (AO 212/73)</div><span class="ci-tag tag-red">Mandatory</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Defi made up before departure by inter-unit transfer or Ord demand</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Indents submitted in ample time — last-minute demands lead to shortfalls</div><span class="ci-tag tag-gold">Plan Ahead</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Tentage used only for purpose for which demanded</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Returned to AOC immediately on completion of service</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Tentage in 'S' condition, complete to scales — unit cdr responsible</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Cotton cordage for rope replacement — demanded as reqd per Appx IV, Tentage Reg</div></li>
+  </ul>
+
+  <div class="sec-lbl">TRU Deployment Schedule 2026</div>
+  <table class="dtable">
+    <thead><tr><th>Period</th><th>Formation</th><th>Duration</th></tr></thead>
+    <tbody>
+      <tr><td>APR–JUN '26</td><td>10 INF DIV · 25 INF DIV · HQ CIF(D)</td><td>30 days each</td></tr>
+      <tr><td>APR–JUN '26</td><td>HQ 1 EW BDE</td><td>05 days</td></tr>
+      <tr><td>JUL–SEP '26</td><td>25 INF DIV · HQ CIF(R) · HQ 1 EW BDE</td><td>30 / 30 / 05 days</td></tr>
+      <tr><td>JUL–SEP '26</td><td>HQ 71 SA</td><td>25 days</td></tr>
+      <tr><td>OCT–DEC '26</td><td>10 INF DIV · 25 INF DIV</td><td>30 days each</td></tr>
+      <tr><td>OCT–DEC '26</td><td>39 INF DIV</td><td>35 days</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════════ 06 MI ROOM ══════════════ -->
+<div class="panel" id="panel-5">
+  <div class="ph">
+    <div class="ph-num">06</div>
+    <div class="ph-info">
+      <div class="ph-cat">Medical · Ordnance Interface</div>
+      <div class="ph-title">MI Room — Clear Division of Responsibilities</div>
+    </div>
+  </div>
+  <div class="qb">"Confusion over resp between QM and RMO is the most common and avoidable source of MI Room stores deficiency."</div>
+
+  <div class="sec-lbl">Division of Responsibility</div>
+  <table class="rtable">
+    <thead><tr><th>Category</th><th>Demand By</th><th>Supply Source</th><th>Accounted By</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Medicines / Med Consumables</td>
+        <td>MI Room / RMO</td>
+        <td>Mil Hosp (fortnightly indent)</td>
+        <td>MI Room — Cont Drug Reg / Gen Drug Reg</td>
+      </tr>
+      <tr>
+        <td>Ord Stores (ETS-38/651)</td>
+        <td class="owner">QM only</td>
+        <td>Ord Dep — IAFO-2705</td>
+        <td class="owner">QM — IAFZ-2286A</td>
+      </tr>
+      <tr>
+        <td>Med Eqpt (MED 37.64)</td>
+        <td class="owner">QM only</td>
+        <td>QM → Mil Hosp → AFMSD → Mil Hosp → QM</td>
+        <td class="owner">QM — IAFZ-2286 (separate ledger)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-lbl">QM Checklist — MI Room Stores</div>
+  <div class="reset-bar"><button class="reset-btn" onclick="resetPanel(5)">↺ Reset</button></div>
+  <div class="counter-bar"><span class="cnt" id="c5">0</span>&nbsp;/&nbsp;<span id="t5">0</span>&nbsp;done<div class="mini-prog"><div class="mini-prog-fill" id="mp5"></div></div></div>
+  <ul class="checklist" id="cl5">
+    <li><div class="ci-box">✓</div><div class="ci-text">All Ord stores auth to MI Room — demanded by QM on IAFO-2705. Not by MI Room.</div><span class="ci-tag tag-red">QM Only</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Stores received from Ord Dep — taken on charge by QM on IAFZ-2286A</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Issued to MI Room by QM on IAFZ-2096</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Med Eqpt demands prepared by QM → forwarded to Mil Hosp</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Separate ledger maintained by QM for Med Eqpt</div><span class="ci-tag tag-gold">Separate Ledger</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">All acct docs for Ord stores + Med Eqpt maintained by QM — not MI Room</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">MI Room places fortnightly indents on Mil Hosp for medicines — based on consumption</div></li>
+  </ul>
+
+  <div class="sec-lbl">Med Eqpt Categories (IA Form MED 37.64)</div>
+  <div class="chips">
+    <div class="chip">Anaesthesia &amp; Oxygen Therapy</div>
+    <div class="chip">General Instruments</div>
+    <div class="chip">ENT Instruments</div>
+    <div class="chip">Eye Instruments</div>
+    <div class="chip">Fracture &amp; Ortho Eqpt</div>
+    <div class="chip">Surgical Dressings</div>
+    <div class="chip">Nursing &amp; Lab Appliances</div>
+    <div class="chip">Hygiene Chemicals</div>
+    <div class="chip">Blood Transfusion Eqpt</div>
+  </div>
+</div>
+
+<!-- ══════════════ 07 NGV SPARES ══════════════ -->
+<div class="panel" id="panel-6">
+  <div class="ph">
+    <div class="ph-num">07</div>
+    <div class="ph-info">
+      <div class="ph-cat">Fleet Management</div>
+      <div class="ph-title">Spare Parts Mgt — Newly Inducted Vehicles</div>
+    </div>
+  </div>
+  <div class="qb">"Getting the channel wrong is the most common source of delay and denial in new veh spare supply."</div>
+
+  <div class="sec-lbl">Three-Phase Lifecycle</div>
+  <table class="dtable">
+    <thead><tr><th>Phase</th><th>Duration</th><th>Who Provides</th><th>Unit's Demand Channel</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ph-tag">WARRANTY</span></td><td>24–36 months post-JRI</td><td>OEM — free of cost</td><td>Defect to OEM warranty cell. <strong style="color:var(--red)">NO Ord demand.</strong></td></tr>
+      <tr><td><span class="ph-tag">MRLS</span></td><td>2 years post-warranty</td><td>Pre-positioned OEM stock at Fd Repair Pts</td><td>Draw from MRLS; replenishment via Ord channels</td></tr>
+      <tr><td><span class="ph-tag">MS</span></td><td>Remainder of life</td><td>Ordnance supply chain</td><td>Std Ord indent using MS authority + VED/NSN codes</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-lbl">MRLS vs MS — Key Difference</div>
+  <table class="dtable">
+    <thead><tr><th>Aspect</th><th>MRLS</th><th>MS</th></tr></thead>
+    <tbody>
+      <tr><td>Prepared By</td><td>OEM</td><td>EME</td></tr>
+      <tr><td>Basis</td><td>Theoretical R&amp;M / MTBF</td><td>Actual fd consumption + defect trends</td></tr>
+      <tr><td>Duration</td><td>Fixed ~2 years</td><td>Perpetual — reviewed periodically</td></tr>
+      <tr><td>Authority</td><td>Contractual deliverable</td><td>Officially promulgated by HQ TG EME</td></tr>
+      <tr><td>Scope</td><td>Initial provisioning only</td><td>All future demands, scaling, budgeting</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-lbl">User Unit Checkpoints — Strike Off as Verified</div>
+  <div class="reset-bar"><button class="reset-btn" onclick="resetPanel(6)">↺ Reset</button></div>
+  <div class="counter-bar"><span class="cnt" id="c6">0</span>&nbsp;/&nbsp;<span id="t6">0</span>&nbsp;done<div class="mini-prog"><div class="mini-prog-fill" id="mp6"></div></div></div>
+  <ul class="checklist" id="cl6">
+    <li><div class="ci-box">✓</div><div class="ci-text">During warranty — verify all repairs within stipulated timelines</div><span class="ci-tag tag-gold">Warranty</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Check log books for downtime compliance — records form basis for MRLS claims</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">MRLS receipt — JRI of MRLS consignment; verify all line items per contract annexure</div><span class="ci-tag tag-gold">MRLS</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Confirm quantities match recommended scale</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">SMT/STE sets — verify delivered with first batch</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">ISPL verification — cross-check unit prices and annual escalation rates</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">MS preparation — ensure compiled using actual consumption data</div><span class="ci-tag tag-gold">MS</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Flag any delay in MS promulgation as a risk to post-MRLS sustenance</div><span class="ci-tag tag-red">Risk</span></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">NEVER raise Ord demands during warranty period</div><span class="ci-tag tag-red">Critical</span></li>
+  </ul>
+</div>
+
+<!-- ══════════════ 08 FIRE LAB ══════════════ -->
+<div class="panel" id="panel-7">
+  <div class="ph">
+    <div class="ph-num">08</div>
+    <div class="ph-info">
+      <div class="ph-cat">Fire Safety · VR Training</div>
+      <div class="ph-title">Fire Fighting Lab — Preparedness &amp; Precision</div>
+    </div>
+  </div>
+  <div class="qb">"Personnel do not merely react — they respond with precision, professionalism, and confidence."</div>
+
+  <div class="two-col">
+    <div class="icard">
+      <div class="ic-lbl">Lab Concept</div>
+      <div class="ic-title">VR-Based System</div>
+      <ul>
+        <li>Immersive 3D fire scenarios — real unit shed layouts</li>
+        <li>Interactive decision-making modules</li>
+        <li>Guided training modes</li>
+        <li>Scenario-based simulations</li>
+        <li>Repeatable — practice until proficient</li>
+      </ul>
+    </div>
+    <div class="icard">
+      <div class="ic-lbl">Fire Fighting Cadre</div>
+      <div class="ic-title">Annual Cadre</div>
+      <ul>
+        <li><strong>Duration:</strong> 01 Jun – 20 Jun 2026</li>
+        <li><strong>Frequency:</strong> Once per year</li>
+        <li><strong>Vacancies:</strong> 40 (Comd HQ allotted)</li>
+        <li>Integrated into unit cadre-based trg sys</li>
+        <li>Preparedness — continuous, not episodic</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-lbl">Training Objectives — Checklist</div>
+  <div class="reset-bar"><button class="reset-btn" onclick="resetPanel(7)">↺ Reset</button></div>
+  <div class="counter-bar"><span class="cnt" id="c7">0</span>&nbsp;/&nbsp;<span id="t7">0</span>&nbsp;done<div class="mini-prog"><div class="mini-prog-fill" id="mp7"></div></div></div>
+  <ul class="checklist" id="cl7">
+    <li><div class="ci-box">✓</div><div class="ci-text">Identify fire-prone areas within different sheds</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Understand fire type likely in specific environments — electrical vs flammable liquid vs solid</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Classify fires: <strong>A</strong> (solid) · <strong>B</strong> (liquid) · <strong>C</strong> (gas/elec) · <strong>D</strong> (metal)</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Select correct type of extinguisher for each fire category</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Execute firefighting procedures effectively and safely</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Practice response drills — repeated until proficiency achieved</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Understand consequences of incorrect actions (VR instant feedback)</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Coord and teamwork — scenario-based group drills</div></li>
+    <li><div class="ci-box">✓</div><div class="ci-text">Adherence to safety protocols — zero live risk in VR environment</div></li>
+  </ul>
+
+  <div class="sec-lbl">VR Advantages</div>
+  <div class="chips">
+    <div class="chip">🛡️ Realism Without Risk</div>
+    <div class="chip">🔁 Repeatable Scenarios</div>
+    <div class="chip">🧠 Improved Retention</div>
+    <div class="chip">💰 Resource Efficient</div>
+    <div class="chip">⚡ Immediate Feedback</div>
+    <div class="chip">🪖 Op Benefits — Fd Conditions</div>
+  </div>
+</div>
+
+</div><!-- /panels -->
+
+<footer>
+  <div class="fl">1 FOD</div>
+  <p>SAMVAD · MAR 2026 · 8TH EDITION · BEST ROD 2025</p>
+  <p style="margin-top:4px;opacity:.4;font-size:.5rem">RESTRICTED — INTERNAL CIRCULATION ONLY</p>
+</footer>
+
+<script>
+// ── TAB SWITCHING
+const tabs=document.querySelectorAll('.tab-btn');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    tabs.forEach(t=>t.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// ── CHECKLIST
+function initChecklists(){
+  document.querySelectorAll('.checklist').forEach(cl=>{
+    cl.querySelectorAll('li').forEach(li=>{
+      li.addEventListener('click',function(){
+        this.classList.toggle('done');
+        updateCounter(cl);
+      });
+    });
+    updateCounter(cl);
+  });
+}
+
+function updateCounter(cl){
+  const id=cl.id;
+  // find panel's overall counters if applicable
+  const done=cl.querySelectorAll('li.done').length;
+  const total=cl.querySelectorAll('li').length;
+  // find counter elements by panel
+  const panelId=cl.closest('.panel').id.replace('panel-','');
+  const cEl=document.getElementById('c'+panelId);
+  const tEl=document.getElementById('t'+panelId);
+  const mpEl=document.getElementById('mp'+panelId);
+  if(cEl&&tEl&&mpEl){
+    // sum all checklists in panel
+    const allLists=cl.closest('.panel').querySelectorAll('.checklist li');
+    const allDone=cl.closest('.panel').querySelectorAll('.checklist li.done');
+    cEl.textContent=allDone.length;
+    tEl.textContent=allLists.length;
+    mpEl.style.width=(allLists.length?Math.round(allDone.length/allLists.length*100):0)+'%';
+  }
+  updateGlobalProgress();
+}
+
+function resetPanel(idx){
+  const panel=document.getElementById('panel-'+idx);
+  panel.querySelectorAll('.checklist li').forEach(li=>li.classList.remove('done'));
+  panel.querySelectorAll('.checklist').forEach(cl=>updateCounter(cl));
+}
+
+function updateGlobalProgress(){
+  const allItems=document.querySelectorAll('.checklist li');
+  const allDone=document.querySelectorAll('.checklist li.done');
+  const pct=allItems.length?Math.round(allDone.length/allItems.length*100):0;
+  document.getElementById('gProg').style.width=pct+'%';
+}
+
+// ── INIT COUNTER TOTALS
+function initTotals(){
+  for(let i=0;i<8;i++){
+    const panel=document.getElementById('panel-'+i);
+    if(!panel) continue;
+    const tEl=document.getElementById('t'+i);
+    const cEl=document.getElementById('c'+i);
+    if(tEl){
+      tEl.textContent=panel.querySelectorAll('.checklist li').length;
+    }
+    if(cEl) cEl.textContent=0;
+  }
+}
+
+initChecklists();
+initTotals();
+updateGlobalProgress();
+</script>
+</body>
+</html>
